@@ -12,7 +12,7 @@ carries one copy per release.
 One solution `src/OneClickShutdown.sln` with exactly one project:
 
 - `src/OneClickShutdown/OneClickShutdown.csproj`, `OutputType` `Exe`, target framework
-  `net10.0-windows`.
+  `net11.0-windows`.
 
 Layout inside `src/OneClickShutdown`:
 
@@ -59,7 +59,7 @@ Verify a change in this order instead:
 dotnet build src/OneClickShutdown.sln -c Release
 ```
 
-- Single target framework `net10.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`.
+- Single target framework `net11.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`.
 - There are no tests. `dotnet test` finds no test project, do not claim a test run.
 - All build properties live directly in `src/OneClickShutdown/OneClickShutdown.csproj`. There is
   **no** `Directory.Build.props` in this repository.
@@ -107,7 +107,7 @@ Do not silently "clean up" these, they are existing behaviour:
   `216a2de "Updated editorconfig."` (2022-10-30) silently reverted it, and the releases 1.0.5, 1.0.6
   and 1.0.7 shipped broken. Fixed again in 1.0.8. If a tool or template offers to "correct"
   `OutputType` for a Windows target, decline.
-- **The `-windows` in the target framework.** `net10.0-windows` without `UseWindowsForms` or
+- **The `-windows` in the target framework.** `net11.0-windows` without `UseWindowsForms` or
   `UseWPF`. It only narrows the API surface to Windows, which is honest here because the program
   calls `shutdown.exe`. It does not make this a GUI application, see the point above.
 - **German output in an otherwise English project.** `Program.cs` prints `Windows wird
